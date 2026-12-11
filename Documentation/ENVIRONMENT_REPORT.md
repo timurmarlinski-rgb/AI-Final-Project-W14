@@ -38,7 +38,12 @@ Inspected on 2026-12-11 by the coding assistant (Claude, via Claude Code on Tim'
 - Existing Unity projects found (left untouched): `E:\Unity Projects\JumpBirdGame`, `AngryBirds`, `the accelerator operator`, `ion beam therapy`, `E:\IADE\Creative Programming\LisbonCityExplore`. None is this assignment.
 - `E:\IADE\AI IADE` was empty before setup: no duplicate project folder existed.
 - Attempt to create the Unity project from the command line (`Unity.exe -batchmode -createProject`) **failed to launch** (exit code −2147020345, no log written). The project will be created through Unity Hub instead (manual step, see below).
-- **Recommended editor: 6000.3.28f1** — it is on the Unity 6.3 LTS (long-term support) line, which is the safest for a graded build. The briefing's "Unity 3.2 LTS" does not exist as a version; 6.3 LTS is most likely what was meant. *(Please confirm.)*
+- **Recommended editor: 6000.3.28f1** — it is on the Unity 6.3 LTS (long-term support) line, which is the safest for a graded build. The briefing's "Unity 3.2 LTS" does not exist as a version; 6.3 LTS is most likely what was meant. *(Confirmed: Tim used 6000.3.28f1.)*
+
+### Update 2026-12-11 (after Tim's manual steps)
+- Tim created `Game/` in Unity Hub: **6000.3.28f1, Universal 2D** template (URP 17.3.0, 2D renderer).
+- New Input System only (`activeInputHandler: 1`), Test Framework 1.6.0 installed, 2D default behaviour mode.
+- `gh` installed and signed in by Tim.
 
 ## GitHub
 
@@ -56,7 +61,7 @@ Inspected on 2026-12-11 by the coding assistant (Claude, via Claude Code on Tim'
 | Missing | Needed for | Simplest fix |
 |---|---|---|
 | GitHub CLI `gh` | Creating the private repo and checking auth from the terminal | `winget install --id GitHub.cli -e` then `gh auth login` |
-| Unity project in `Game/` | Everything in the game | Create via Unity Hub (6000.3.28f1, 3D template), named `Game`, location `E:\IADE\AI IADE\AI_FINAL_PROJECT_W14` |
+| Unity project in `Game/` | Everything in the game | ✅ Done by Tim (6000.3.28f1, Universal 2D) |
 | VS Code + Cline *(optional)* | Only if you want the lecturer's suggested coding-agent setup | `winget install --id Microsoft.VisualStudioCode -e`, then install the Cline extension. Not required if you log Claude Code or another agent instead. |
 | PDF export *(later)* | `Image_log.pdf`, `Vibe_coding_log.pdf`, `AI_chat_log.pdf` | No install needed: open the `.md` in a Markdown viewer or browser and Print → Save as PDF. Decide later. |
 

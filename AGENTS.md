@@ -3,9 +3,12 @@
 ## The project
 Individual AI final project (W14): a **playable vertical slice** of a Unity game, built prompt by prompt with a coding agent. The grade is about **how we work with AI**: every prompt is logged, every prompt has one commit, and Tim must be able to explain every file.
 
-- Game: _TODO — fill in after Milestone 2 (concept, starting point, briefing link)._
-- Scope: _TODO — one level (2–3 min, win + lose) **or** a 2-minute loop with a result screen._
-- Engine: Unity **6000.3.28f1** (Unity 6.3 LTS), PC (Windows).
+- Game: **Mind the Corners**, a 2D side-scrolling platformer. A removals man carries a box down through a cut-away house to the van; the box is part of his hitbox, every bump is a strike, and after 3 strikes the father chases him. Briefing: `Documentation/GAME_BRIEFING.md`. Design: `Documentation/GDD.md`.
+- Starting point: own game (redesigned from a 3D concept; see `Documentation/TRANSFORMATION_3D_TO_2D.md`). There is **no 3D** in this project.
+- Scope: **one level**, start to van, win + lose + restart, 2–3 minutes for a new player.
+- Engine: Unity **6000.3.28f1** (Unity 6.3 LTS), Universal 2D template, PC (Windows).
+- Physics: **Physics 2D only** (`Rigidbody2D`, `Collider2D`, `OnCollisionEnter2D`). Never use 3D `Rigidbody`/`Collider`.
+- Input: the project uses the **new Input System only**. `UnityEngine.Input.GetKey` will throw; use `UnityEngine.InputSystem` (`Keyboard.current`) or `Assets/Settings/InputSystem_Actions.inputactions`.
 
 ## What the agent is expected to do
 - Implement exactly what the current prompt asks (Goal / Context / Constraints / Done / Not now). Nothing more.
@@ -35,7 +38,7 @@ AI_FINAL_PROJECT_W14/
 _(Folders under `Game/Assets/` are created when first needed, not in advance.)_
 
 ## Architecture
-_TODO — fill in once the first system exists. Keep it to: which scripts exist, what each does in one line, and who talks to whom._ See `Documentation/TECHNICAL_ARCHITECTURE.md`.
+Planned scripts (none exist yet): `Tuning`, `PlayerController`, `CarriedBox`, `StrikeCounter`, `FatherAgent` (the agent-built NPC), `MotherHint`, `GameState`, `GoalVan`, `CameraFollow`, `StrikeUI`. Responsibilities and the state flow are in `Documentation/TECHNICAL_ARCHITECTURE.md`. Build only what the current prompt asks for; do not create the other scripts ahead of time.
 
 ## Coding conventions
 - C#, one public class per file, file name = class name.
@@ -66,7 +69,7 @@ _TODO — fill in once the first system exists. Keep it to: which scripts exist,
 
 ## How to run the project
 1. Open Unity Hub → Add → select `Game/` → open with 6000.3.28f1.
-2. Open the main scene: _TODO (e.g. `Assets/Scenes/Main.unity`)_.
+2. Open the level scene: currently `Assets/Scenes/SampleScene.unity` (template default; update this line when the level scene is created).
 3. Press Play.
 
 ## How to run tests

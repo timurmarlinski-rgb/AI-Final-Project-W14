@@ -7,18 +7,17 @@ Scope (PDF): **A.** one level, start → goal, win + lose, 2–3 min for a new p
 - [x] Assignment analysis (`ASSIGNMENT_ANALYSIS.md`)
 - [x] Project folders
 - [x] Local Git repo on `main`, Unity `.gitignore`
-- [ ] Unity project created in `Game/` (manual, Unity Hub)
-- [ ] `gh` installed + signed in; private repo `AI-Final-Project-W14` created and pushed (needs Tim's OK)
-- [x] AGENTS.md, README.md (with TODOs)
+- [x] Unity project created in `Game/` (Tim, Unity Hub, Universal 2D, 6000.3.28f1)
+- [x] `gh` installed + signed in (Tim); private repo `AI-Final-Project-W14` approved by Tim
+- [x] AGENTS.md, README.md
 - [x] Image log + vibe coding log templates
 
 ## Milestone 2 — Game concept and scope
-- [ ] Choose starting point: class game / class mechanics + own theme / own game
-- [ ] Choose scope A (one level) or B (2-minute loop)
-- [ ] Define the slice in 5 lines: controls, goal, win, lose, restart
-- [ ] Pick the agent-built system and its likely agent type
-- [ ] Define the visual style (one sentence + palette) used in every image prompt
-- [ ] Fill in AGENTS.md "The project" + README concept/starting point
+- [x] Starting point: **own game** — Mind the Corners, redesigned as a 2D platformer (`GAME_BRIEFING.md`, `GDD.md`)
+- [x] Scope **A**: one level, start → van, win + lose + restart, 2–3 min
+- [x] Slice defined: run/jump/crouch-carry/pick up/R; goal = van; lose = caught after 3 strikes or fall into cellar hatch
+- [x] Agent-built system: the father NPC (`FatherAgent`), expected model-based
+- [x] Visual style: pixel art, side view, flat cosy colours (`Image_Log.md`)
 - [ ] Choose and record coding tool + model and image tool + model
 
 ## Milestone 3 — AI-generated visual assets (in parallel with M4)
@@ -29,12 +28,13 @@ Scope (PDF): **A.** one level, start → goal, win + lose, 2–3 min for a new p
 - [ ] First 3 images in week 1, 2 more in week 2 (PDF suggested plan)
 
 ## Milestone 4 — Gameplay implementation (one prompt = one commit)
-Planned prompt sequence (to be refined in M2; each is a real prompt, logged before the next):
-1. Player controls
-2. Agent-built system (NPC / gameplay logic) + its test
-3. Make the test genuinely fail-able (if the first test cannot fail — likely a correction row)
-4. Goal, win state, lose state, restart (the PDF's optional prompt, adapted)
-5. Level layout / tuning / images wired in
+Planned prompt sequence (each is a real prompt, logged before the next; corrections get their own rows):
+1. `Tuning.cs` + `PlayerController`: run, jump, ground check (Physics 2D, Input System), greybox floor
+2. `CarriedBox` + `StrikeCounter`: pick-up, box collider, crouch-carry, bumps/hard landings with cooldown + a test
+3. `FatherAgent`: patrol → alert → chase with entry points + a test that fails when one number is broken
+4. `GameState` + `GoalVan`: win, lose (caught / fell below `KillHeightY`), R restart + restart test (the PDF's optional prompt, adapted)
+5. `CameraFollow` + `StrikeUI` + level layout with the AI sprites
+6. (should have) `MotherHint`
 - [ ] Environment, goal, win, lose, restart all working
 - [ ] A new player can finish without help
 
@@ -87,7 +87,7 @@ Planned prompt sequence (to be refined in M2; each is a real prompt, logged befo
 See `Logs/Image_Prompt_Log/Image_Log.md` → "Workflow". Commit images + log row together: `image: <asset> v<n> (accepted|rejected)`.
 
 ## Open decisions (Tim)
-1. Starting point and scope (M2).
-2. Coding agent + model to log (PDF mentions VS Code + Cline; VS Code is not installed).
-3. Image tool + model.
-4. Unity version: 6000.3.28f1 (6.3 LTS) recommended.
+1. Coding agent + model to log (PDF mentions VS Code + Cline; VS Code is not installed).
+2. Image tool + model.
+
+Decided: own game, 2D platformer, scope A, Unity 6000.3.28f1 Universal 2D.

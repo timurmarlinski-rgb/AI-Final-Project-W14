@@ -1,6 +1,6 @@
 # Image Prompt Log — AI Final Project W14
 
-Student: Tim · Game: _TODO (set when the concept is chosen)_
+Student: Tim · Game: Mind the Corners (2D platformer)
 Exported to `Image_log.pdf` for submission.
 
 ## Rules (from the assignment)
@@ -13,20 +13,22 @@ Exported to `Image_log.pdf` for submission.
 - Minimum: **5 different images used in the game**, **3 assets with ≥ 2 iterations each**, one visual style.
 
 ## Visual style (fill once, reuse in every prompt)
-- Style keywords: _TODO_
-- Palette: _TODO_
-- Background rule (e.g. transparent PNG): _TODO_
-- Things to always avoid (e.g. "no text"): _TODO_
+_Draft from the GDD; confirm or change before the first prompt, then keep it fixed._
+- Style keywords: pixel art, 2D side view, cosy domestic interior, slapstick comedy, readable silhouettes
+- Palette: warm wood browns, cream and mustard wallpaper, teal accents, soft shadows, flat colours
+- Background rule: characters and props as PNG with transparent background; the house background as a full image
+- Always avoid: text, logos, blood, realistic violence (12+ rule)
 
-## Asset overview
+## Asset overview (planned)
 
 | Asset # | Asset name | Iterations | Final file in game | Status |
 |---|---|---|---|---|
-| A1 | _TODO_ | 0 | — | not started |
-| A2 | _TODO_ | 0 | — | not started |
-| A3 | _TODO_ | 0 | — | not started |
-| A4 | _TODO_ | 0 | — | not started |
-| A5 | _TODO_ | 0 | — | not started |
+| A1 | Player — removals man carrying a box | 0 | — | not started |
+| A2 | Father NPC with baseball bat | 0 | — | not started |
+| A3 | Platform / furniture tiles (floor, shelf, wardrobe top) | 0 | — | not started |
+| A4 | House cut-away background | 0 | — | not started |
+| A5 | UI strike icon (father's hand, 1–3 fingers) | 0 | — | not started |
+| A6 | Mother NPC (optional) | 0 | — | not started |
 
 ## Log (one row per prompt, in order)
 

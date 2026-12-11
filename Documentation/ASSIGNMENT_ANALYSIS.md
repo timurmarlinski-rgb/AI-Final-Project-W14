@@ -32,7 +32,7 @@ Everything marked **[PDF]** is quoted or closely paraphrased from the lecturer's
 - **Your own game** — small slice of your game briefing, your own prompts in the class format. The PDF warns a genre the class did not cover may be harder for the free model, so cut the slice small.
 - All three are assessed the same way.
 
-[Note] **Open decision for Tim:** which starting point. The existing project briefing is "Mind the Corners" (first-person physics carrying puzzle, Unity). That is "your own game" and is *not* the class genre (2D platformer with Pip and a guard), so it carries more risk. The Briefing (3 levels) and Instructions (10 levels) also conflict and both say "Unity 3.2 LTS", which does not exist. **For W14, the PDF scope (one level of 2–3 min, or a 2-minute loop) overrides both documents.**
+[Note] **Decided 2026-12-11:** starting point = **your own game**. Mind the Corners was redesigned from first-person 3D into a **2D side-scrolling platformer** (see `GAME_BRIEFING.md`, `TRANSFORMATION_3D_TO_2D.md`). This also brings it close to the class genre (2D platformer), which lowers the risk the PDF warns about. Scope A: one level, 2–3 minutes. The old 3/10-level and "Unity 3.2 LTS" conflicts are resolved in the new briefing.
 
 ### Suggested plan [PDF]
 | When | Goal |

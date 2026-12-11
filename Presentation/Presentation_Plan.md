@@ -1,5 +1,7 @@
 # Final Presentation Plan — 5 minutes
 
+Game: **Mind the Corners** (2D platformer). A strong extra story for point 5: the concept itself was redesigned from first-person 3D to 2D with AI help (`Documentation/TRANSFORMATION_3D_TO_2D.md`) — what was kept, what was replaced, and why.
+
 "Show your process, not a sales pitch." The lecturer may ask you to open any file and explain it.
 
 | # | Point (PDF) | Time | Content to prepare | Source material |
