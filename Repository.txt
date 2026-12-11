@@ -1,1 +1,2 @@
-﻿TODO: GitHub repository URL (private; lecturer added with read access)
+https://github.com/timurmarlinski-rgb/AI-Final-Project-W14
+(private; the lecturer must be added as a collaborator with read access before submission)

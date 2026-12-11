@@ -26,7 +26,7 @@ You carry a box from the attic down through a cut-away house to the removals van
 
 ## How to install / open the project
 1. Install **Unity Hub** and **Unity 6000.3.28f1** (tested only with this version).
-2. Clone the repository: `git clone <TODO repo URL>`
+2. Clone the repository: `git clone https://github.com/timurmarlinski-rgb/AI-Final-Project-W14.git`
 3. Unity Hub → **Add** → **Add project from disk** → select the `Game/` folder.
 4. Open it with 6000.3.28f1. The first open rebuilds `Library/` (a few minutes).
 
@@ -81,4 +81,4 @@ _TODO_
 - _TODO — update as the game is built._
 
 ## GitHub repository
-_TODO — link (also in `Repository.txt`)._
+https://github.com/timurmarlinski-rgb/AI-Final-Project-W14 (private; also in `Repository.txt`)
