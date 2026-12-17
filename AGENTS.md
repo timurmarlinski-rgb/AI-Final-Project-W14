@@ -38,7 +38,7 @@ AI_FINAL_PROJECT_W14/
 _(Folders under `Game/Assets/` are created when first needed, not in advance.)_
 
 ## Architecture
-Planned scripts (none exist yet): `Tuning`, `PlayerController`, `CarriedBox`, `StrikeCounter`, `FatherAgent` (the agent-built NPC), `MotherHint`, `GameState`, `GoalVan`, `CameraFollow`, `StrikeUI`. Responsibilities and the state flow are in `Documentation/TECHNICAL_ARCHITECTURE.md`. Build only what the current prompt asks for; do not create the other scripts ahead of time.
+Scripts in `Game/Assets/Scripts/` (assembly `MindTheCorners`): `Tuning` (all numbers), `GameManager` (state, restart, score; creates itself in any scene), `LevelBuilder` (builds the level from the sprites), `PlayerController` (run, jump, crouch-carry, box collider, bumps, hard landings), `StrikeCounter`, `FatherBrain` (the agent, plain C#, tested) + `FatherAgent` (puts it in the scene), `MotherHint`, `Hazard` (lamps swing, vases fall), `CameraFollow`, `GameUI` (IMGUI screens and HUD), `Sfx` (synthesised sounds), `Art` (loads sprites from `Resources/Art`). Editor: `Game/Assets/Editor/ArtImporter.cs`. Tests: `Game/Assets/Tests/EditMode/`.
 
 ## Coding conventions
 - C#, one public class per file, file name = class name.
@@ -69,7 +69,7 @@ Planned scripts (none exist yet): `Tuning`, `PlayerController`, `CarriedBox`, `S
 
 ## How to run the project
 1. Open Unity Hub → Add → select `Game/` → open with 6000.3.28f1.
-2. Open the level scene: currently `Assets/Scenes/SampleScene.unity` (template default; update this line when the level scene is created).
+2. Open the level scene: `Assets/Scenes/SampleScene.unity` (only camera + 2D global light; the level is built from code when Play starts).
 3. Press Play.
 
 ## How to run tests

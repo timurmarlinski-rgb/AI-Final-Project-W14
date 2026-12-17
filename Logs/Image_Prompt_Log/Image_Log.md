@@ -34,7 +34,9 @@ _Draft from the GDD; confirm or change before the first prompt, then keep it fix
 
 | # | Asset # · name | Tool · model | Prompt (copied in full) | Iter. | Result file | Decision | Reason (1–2 lines) | Used in |
 |---|---|---|---|---|---|---|---|---|
-| | | | | | | | | |
+| 1 | A1+A2+A6 · characters sheet (player with box, father with bat, mother + bubble) | _TODO Tim: tool · model_ | _TODO Tim: paste the exact prompt_ | _TODO_ | Assets_generated/NPC/characters_sheet.png | Kept | _TODO Tim_ | player.png, father.png, mother.png, bubble_lamp.png (cut by the coding agent) |
+| 2 | A5 · counting-hand UI sheet (fist, 1, 2, 3 fingers) | _TODO_ | _TODO_ | _TODO_ | Assets_generated/UI/fingers_sheet.png | Kept | _TODO_ | hand_0..hand_3.png |
+| 3 | A3+A4 · furniture / environment sheet | _TODO_ | _TODO_ | _TODO_ | Assets_generated/Environment/furniture_sheet.png | Kept | _TODO_ | 24 sprites: floor_a/b/c, wallpaper, beams, lamps, vase, doors, cellar hatch, furniture |
 
 <!--
 Copy this row template for each new image:
