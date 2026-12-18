@@ -19,7 +19,7 @@ Exported to `Vibe_coding_log.pdf` for submission.
 |---|---|---|---|---|---|---|
 | 1 | Act | Claude Code · Claude Opus 5.5 | Whole game from one big prompt (**comparison**, branch `big-prompt-build`) | 4776663 | EditMode 7/7; red with `FatherPatrolSpeed = 0` | Kept (comparison branch) |
 | 2 | Act | Claude Code · Claude Opus 5.5 | Final submission packaging: build, video, PDFs (no game code) | 97b76a8 | tests not re-run (no code change); build launched | Kept |
-| 3 | Act | Claude Code · Claude Opus 5.5 | 3-strike video, image log details, folder name (no game code) | see prompt 3 | build played: 3 strikes → caught → R | Kept |
+| 3 | Act | Claude Code · Claude Opus 5.5 | 3-strike video, image log details, folder name (no game code) | a533b7f | build played: 3 strikes → caught → R | Kept |
 
 ---
 
@@ -188,7 +188,7 @@ make a video 2.5 min max. continue with the tasks
 | 4. Model | Claude Opus 5.5 |
 | 6. Objective | Record a video with 3 strikes; log the rejected Gemini image and the ChatGPT images; name the folder `Marlinski_Timur_W14`; fill the open log decisions |
 | 7. Files modified | `Logs/Image_Prompt_Log/Image_Log.md`, `Logs/Vibe_Coding_Log/Vibe_Coding_Log.md`, `README.md`, `Assets_generated/Rejected/characters_sheet_v1_gemini.jpg` (new) |
-| 8. Commit hash | commit `prompt 3: …` on branch `big-prompt-build` (hash in `git log`) |
+| 8. Commit hash | a533b7f (`prompt 3: …`), branch `big-prompt-build` |
 | 9. Build / test result | Played in the build: walking into the attic beam with the box raised gave strikes 1, 2 and 3, the hand counted 0→3, "DAD IS COMING – RUN!", the father caught the player ("The father caught you!"), R reset strikes to 0. EditMode tests not re-run (no code changed). |
 
 **5. Complete original prompt (copied, unchanged; an image was attached: the rejected Gemini character sheet):**
