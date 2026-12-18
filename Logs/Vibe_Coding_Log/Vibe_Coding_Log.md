@@ -21,7 +21,7 @@ Exported to `Vibe_coding_log.pdf` for submission.
 | 2 | Act | Claude Code · Claude Opus 5.5 | Final submission packaging: build, video, PDFs (no game code) | 97b76a8 | tests not re-run (no code change); build launched | Kept |
 | 3 | Act | Claude Code · Claude Opus 5.5 | 3-strike video, image log details, folder name (no game code) | a533b7f | build played: 3 strikes → caught → R | Kept |
 | 4 | Act | Claude Code · Claude Opus 5.5 | **Correction**: build was `Game.exe`; product name → Mind the Corners | 9a99f47 | rebuilt: `Mind the Corners.exe`, window title "Mind the Corners" | Corrected (fixes prompt 1 output) |
-| 5 | Act | Claude Code · Claude Opus 5.5 | Try counter in the HUD and on the end screens | see entry 5 | EditMode 7/7; build: "Try 3" in HUD and on the lose screen | Kept |
+| 5 | Act | Claude Code · Claude Opus 5.5 | Try counter in the HUD and on the end screens | bf98bec | EditMode 7/7; build: "Try 3" in HUD and on the lose screen | Kept |
 
 ---
 
@@ -244,7 +244,7 @@ Not now: icons, company name, version number.
 | 4. Model | Claude Opus 5.5 |
 | 6. Objective | Show the player how many tries they have made, so a retry after a loss feels like progress |
 | 7. Files modified | `Game/Assets/Scripts/GameManager.cs` (`Tries`, +1 in `StartGame`), `Game/Assets/Scripts/GameUI.cs` (HUD line, win and lose panels) |
-| 8. Commit hash | see the summary table (`prompt 5: …` commit) |
+| 8. Commit hash | bf98bec |
 | 9. Build / test result | EditMode tests in the Unity Test Runner: 7 passed, 0 failed. In the build: Enter, then R twice → HUD "Try 3"; three bumps → "The father caught you! That was try 3." (screenshot `10_try_counter_build.jpg`). No new unit test: the change is a counter and two labels, checked by hand in the build. |
 
 **5. Complete original prompt (copied, unchanged):**
