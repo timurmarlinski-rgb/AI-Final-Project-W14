@@ -30,7 +30,7 @@ You carry the box from the attic down through a cut-away house to the front door
 
 ## How to run the game
 - **From the editor:** open `Game/Assets/Scenes/SampleScene.unity` and press **Play**. The scene only holds the camera and the 2D global light; `GameManager` creates itself and builds the level from code when Play starts.
-- **Packaged build (Windows 10/11, 64-bit):** unzip `MindTheCorners_Windows.zip` (in the submission folder's `Build/`), open the `MindTheCorners_Windows` folder and double-click **`Game.exe`**. No install needed. It opens in a borderless full-screen window. Made with File → Build Profiles → Windows → Build (Intel 64-bit, not a development build). The build is not in Git (too large; see `.gitignore`).
+- **Packaged build (Windows 10/11, 64-bit):** unzip `MindTheCorners_Windows.zip` (in the submission folder's `Build/`), open the `MindTheCorners_Windows` folder and double-click **`Mind the Corners.exe`**. No install needed. It opens in a borderless full-screen window. Made with File → Build Profiles → Windows → Build (Intel 64-bit, not a development build). The build is not in Git (too large; see `.gitignore`).
 
 ## Controls
 | Action | Key |
@@ -99,7 +99,6 @@ Command line (Unity closed, from the repo root):
 - **No van sprite:** the front door is the goal, with an "EXIT → VAN" label.
 - **Stairs, beams, walls and the dark filler** use the AI floor-plank tile, tiled and tinted, not stair art.
 - The level is built from code in `LevelBuilder.cs`; the scene file is still the template's `SampleScene.unity`.
-- The exe is called `Game.exe` (the Unity product name was left at the template's "Game").
 - The video (2:30) shows two falls into the cellar and the retries, but not a win: it was played by the coding agent, which can only press one key at a time, so it could not make the running jump over the cellar. A win was played in the editor (see `Presentation/screenshots/win_screen.jpg`).
 
 ## GitHub repository
