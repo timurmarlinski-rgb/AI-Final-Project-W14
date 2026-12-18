@@ -18,7 +18,7 @@ Exported to `Vibe_coding_log.pdf` for submission.
 | # | Mode | Tool · model | Short title | Commit | Test result | Kept / corrected / rejected |
 |---|---|---|---|---|---|---|
 | 1 | Act | Claude Code · Claude Opus 5.5 | Whole game from one big prompt (**comparison**, branch `big-prompt-build`) | 4776663 | EditMode 7/7; red with `FatherPatrolSpeed = 0` | _TODO Tim_ |
-| 2 | Act | Claude Code · Claude Opus 5.5 | Final submission packaging: build, video, PDFs (no game code) | see `git log` (`prompt 2: …`) | tests not re-run (no code change); build launched | _TODO Tim_ |
+| 2 | Act | Claude Code · Claude Opus 5.5 | Final submission packaging: build, video, PDFs (no game code) | 97b76a8 | tests not re-run (no code change); build launched | _TODO Tim_ |
 
 ---
 
@@ -112,7 +112,7 @@ Start working immediately.
 | 4. Model | Claude Opus 5.5 |
 | 6. Objective | Make the packaged Windows build, the gameplay video, the PDF logs and the submission folder; update README and logs |
 | 7. Files modified | `README.md`, `Build/README.md`, `Logs/Vibe_Coding_Log/Vibe_Coding_Log.md`, `Logs/export_pdf.py` (new, Markdown → PDF export), `Game/ProjectSettings/ShaderGraphSettings.asset` (one line Unity added on its own) |
-| 8. Commit hash | commit `prompt 2: final submission packaging` on branch `big-prompt-build` |
+| 8. Commit hash | 97b76a8 (`prompt 2: final submission packaging …`), plus 47bc608 (project settings Unity rewrote during the build), branch `big-prompt-build` |
 | 9. Build / test result | Unity build (File → Build Profiles → Windows, Intel 64-bit) succeeded in about 5 min, 128 MB. `Game.exe` launched; title screen, play, cellar fall (lose), R restart all worked in the build. EditMode tests were **not** re-run in this prompt (no code changed). |
 
 **5. Complete original prompt (copied, unchanged):**

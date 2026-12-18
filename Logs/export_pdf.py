@@ -1,4 +1,4 @@
-"""Export a log Markdown file to PDF with headless Microsoft Edge. Usage: py Logs\export_pdf.py Logs\Image_Prompt_Log\Image_Log.md Image_log.pdf
+"""Export a log Markdown file to PDF with headless Microsoft Edge. Usage: py Logs/export_pdf.py Logs/Image_Prompt_Log/Image_Log.md Image_log.pdf
 shortcut: handles only the Markdown the project logs use (headings, tables, fenced code, lists, bold, code, links, images)."""
 import html, re, subprocess, sys, pathlib
 
@@ -57,7 +57,7 @@ def convert(text, base):
             tag = "ol" if re.match(r"\s*\d+\.", ln) else "ul"
             items = []
             while i < len(lines) and re.match(r"\s*([-*]|\d+\.) ", lines[i]):
-                items.append("<li>" + inline(re.sub(r"\s*([-*]|\d+\.) ", "", lines[i], 1), base) + "</li>"); i += 1
+                items.append("<li>" + inline(re.sub(r"\s*([-*]|\d+\.) ", "", lines[i], count=1), base) + "</li>"); i += 1
             out.append(f"<{tag}>{''.join(items)}</{tag}>"); continue
         if ln.startswith(">"):
             out.append("<blockquote>" + inline(ln.lstrip("> "), base) + "</blockquote>"); i += 1; continue
