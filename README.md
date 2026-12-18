@@ -2,7 +2,7 @@
 
 A 2D side-scrolling platformer about a removals man who must carry a box of plates out of a family's townhouse **without letting it bump into anything**, while the father watches with a baseball bat. Built with an AI coding agent, with every image and coding prompt logged.
 
-> **Status (2026-12-17): playable slice, one level, start to finish.** Built on branch `big-prompt-build` from one large prompt (see "AI coding agent" below). Win, both lose states, restart, title and pause screens were played in the Unity Editor. A packaged build and the video are not made yet.
+> **Status (2026-12-17): playable slice, one level, start to finish.** Built on branch `big-prompt-build` from one large prompt (see "AI coding agent" below). Win, both lose states, restart, title and pause screens were played in the Unity Editor. **2026-12-18:** packaged Windows build made and launched; 2:30 gameplay video recorded from that build (two cellar deaths and retries).
 
 ## Game concept
 You carry the box from the attic down through a cut-away house to the front door, where the van waits. The box sits above your head and counts as part of you: hit a beam, a lamp or a vase with it, or land too hard, and you get a **strike**. The father counts strikes on his fingers (the hand in the top-left corner); on the third he bursts in through the nearest door and chases you. The mother calls out hints at tricky spots. Full design: [`Documentation/GDD.md`](Documentation/GDD.md).
@@ -28,7 +28,7 @@ You carry the box from the attic down through a cut-away house to the front door
 
 ## How to run the game
 - **From the editor:** open `Game/Assets/Scenes/SampleScene.unity` and press **Play**. The scene only holds the camera and the 2D global light; `GameManager` creates itself and builds the level from code when Play starts.
-- **Packaged build:** _TODO — File → Build Profiles → Windows → Build, zip into `Build/`._
+- **Packaged build (Windows 10/11, 64-bit):** unzip `MindTheCorners_Windows.zip` (in the submission folder's `Build/`), open the `MindTheCorners_Windows` folder and double-click **`Game.exe`**. No install needed. It opens in a borderless full-screen window. Made with File → Build Profiles → Windows → Build (Intel 64-bit, not a development build). The build is not in Git (too large; see `.gitignore`).
 
 ## Controls
 | Action | Key |
@@ -97,7 +97,8 @@ Command line (Unity closed, from the repo root):
 - **No van sprite:** the front door is the goal, with an "EXIT → VAN" label.
 - **Stairs, beams, walls and the dark filler** use the AI floor-plank tile, tiled and tinted, not stair art.
 - The level is built from code in `LevelBuilder.cs`; the scene file is still the template's `SampleScene.unity`.
-- No packaged build and no video yet.
+- The exe is called `Game.exe` (the Unity product name was left at the template's "Game").
+- The video (2:30) shows two falls into the cellar and the retries, but not a win: it was played by the coding agent, which can only press one key at a time, so it could not make the running jump over the cellar. A win was played in the editor (see `Presentation/screenshots/win_screen.jpg`).
 
 ## GitHub repository
 https://github.com/timurmarlinski-rgb/AI-Final-Project-W14 (private; also in `Repository.txt`)

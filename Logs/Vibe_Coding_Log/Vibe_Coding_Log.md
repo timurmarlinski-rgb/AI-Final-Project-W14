@@ -1,6 +1,6 @@
 # Vibe Coding Prompt Log — AI Final Project W14
 
-Student: Tim · Game: _TODO_
+Student: Tim · Game: Mind the Corners (2D platformer)
 Exported to `Vibe_coding_log.pdf` for submission.
 
 ## Rules (from the assignment)
@@ -17,7 +17,8 @@ Exported to `Vibe_coding_log.pdf` for submission.
 
 | # | Mode | Tool · model | Short title | Commit | Test result | Kept / corrected / rejected |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| 1 | Act | Claude Code · Claude Opus 5.5 | Whole game from one big prompt (**comparison**, branch `big-prompt-build`) | 4776663 | EditMode 7/7; red with `FatherPatrolSpeed = 0` | _TODO Tim_ |
+| 2 | Act | Claude Code · Claude Opus 5.5 | Final submission packaging: build, video, PDFs (no game code) | see `git log` (`prompt 2: …`) | tests not re-run (no code change); build launched | _TODO Tim_ |
 
 ---
 
@@ -56,8 +57,6 @@ Not now:
 ---
 
 ## Log entries
-
-_(No prompts sent yet. Add the first entry before sending the second prompt.)_
 
 ### Prompt 1 — whole game from one big prompt (COMPARISON, branch `big-prompt-build`)
 
@@ -102,3 +101,78 @@ Start working immediately.
 - Two keys at once (move + crouch) could not be sent by the agent's input tool, so it added Shift as a third crouch key.
 
 **12. My correction or decision (and why, 1–2 lines):** _TODO Tim: keep or reject; merge to `main` or keep as comparison only._
+
+### Prompt 2 — final submission packaging (no game code)
+
+| Field | Value |
+|---|---|
+| 1. Prompt number | 2 (not a game-code prompt: build, video, PDFs and docs only) |
+| 2. Mode | Act |
+| 3. Coding tool | Claude Code, desktop app, driving the open Unity Editor, Windows Game Bar and the built game |
+| 4. Model | Claude Opus 5.5 |
+| 6. Objective | Make the packaged Windows build, the gameplay video, the PDF logs and the submission folder; update README and logs |
+| 7. Files modified | `README.md`, `Build/README.md`, `Logs/Vibe_Coding_Log/Vibe_Coding_Log.md`, `Logs/export_pdf.py` (new, Markdown → PDF export), `Game/ProjectSettings/ShaderGraphSettings.asset` (one line Unity added on its own) |
+| 8. Commit hash | commit `prompt 2: final submission packaging` on branch `big-prompt-build` |
+| 9. Build / test result | Unity build (File → Build Profiles → Windows, Intel 64-bit) succeeded in about 5 min, 128 MB. `Game.exe` launched; title screen, play, cellar fall (lose), R restart all worked in the build. EditMode tests were **not** re-run in this prompt (no code changed). |
+
+**5. Complete original prompt (copied, unchanged):**
+```
+You are now responsible for the complete FINAL SUBMISSION & DELIVERY of the Unity game project “Mind the Corners”.
+Work directly with the existing Unity project located inside the “IADE AI” folder. Do NOT rebuild or redesign the game. The game development is a separate task. Your responsibility is everything required to prepare, organize, document, package, and deliver the final academic submission.
+1. Read the requirements first
+Carefully inspect the teacher's assignment document, especially every section concerning final submission, deliverables, documentation, file formats, folder structure, builds, GitHub integration, repository requirements, and delivery procedures. Also inspect all existing project documentation. Treat the teacher's instructions as the definitive checklist. Do not skip anything.
+2. Create the final submission folder
+Inside the existing “IADE AI” directory, create a separate, clearly named folder:
+`Mind the Corners - Final Submission`
+Organize all final deliverables inside it professionally, following the teacher's exact requirements.
+3. Prepare all deliverables
+Generate, export, and organize EVERYTHING required by the assignment, including (but not limited to):
+
+* Complete Unity project/source files, if required.
+* Final playable game build in the required platform and format.
+* Project documentation and technical documentation.
+* Game design document and development report, if required.
+* Screenshots demonstrating the final game and its features.
+* Gameplay recording/video, if required.
+* README with clear installation, launch, and gameplay instructions.
+* Any additional presentations, reports, PDFs, or supporting materials requested by the teacher.
+
+Do not create unnecessary documents if they are not required. Make sure every deliverable is complete, consistent, correctly named, and ready for submission.
+4. GitHub integration
+Inspect the existing Git repositories, remotes, branches, commit history, and the teacher's GitHub requirements.
+Prepare the repository and integrate the final project according to the assignment instructions. Commit all necessary final changes with professional commit messages. Push to the correct repository and branch if the required remote and permissions are available. Never invent repository URLs, overwrite unrelated work, expose credentials, or force-push without explicit authorization. If teacher access or an invitation is required, identify exactly what remains to be done.
+5. Quality control
+Before declaring the submission complete:
+
+* Verify that all required files actually exist.
+* Check that the Unity project opens correctly.
+* Verify that the final build launches and is playable.
+* Check all documentation and exported files.
+* Ensure no unnecessary temporary files, cache folders, or broken references are included.
+* Verify GitHub synchronization and commit status.
+* Compare the final folder against the teacher's original submission checklist, item by item.
+
+IMPORTANT: Do not stop after creating a folder or writing a plan. Actually execute the entire submission and delivery workflow. Make independent decisions wherever necessary, prioritize the teacher's exact requirements, and only ask me questions if an essential action genuinely requires my authorization or missing information.
+At the end, provide a concise final delivery report listing:
+
+1. Everything created and its exact location.
+2. Final build location and how to launch it.
+3. GitHub repository, branch, commits, and push status.
+4. Every teacher requirement and whether it has been fulfilled.
+5. Anything that still requires my manual action.
+
+Your objective is to leave me with a complete, professionally organized, verified, submission-ready final project that I can deliver to my teacher immediately. Start now.
+```
+Follow-up message in the same chat, while the agent was recording (copied, unchanged):
+```
+make a video 2.5 min max. continue with the tasks
+```
+
+**10. What worked:** the build compiled and ran first time from the editor's Build Profiles window. The video was recorded from the real build with Windows Game Bar (game window only, microphone off) and cut to 2:30 with ffmpeg.
+
+**11. What failed:**
+- The agent could not win in the build: its input tool presses one key at a time, so it cannot hold → and Space together for the running jump over the cellar. Four tries fell in. The video therefore shows two deaths and retries, not a win. A win was played earlier in the editor.
+- The agent's first launch passed `-screen-width 1600 -screen-height 900`; Unity remembers that size, so on this PC the game now opens in a 1600×900 window (a fresh PC gets full screen).
+- The vibe coding log still has only this prompt and the comparison prompt; the assignment asks for at least 5 prompt-by-prompt game prompts with their own commits on `main`. Not faked.
+
+**12. My correction or decision (and why, 1–2 lines):** _TODO Tim_
