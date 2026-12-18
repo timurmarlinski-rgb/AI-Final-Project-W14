@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
     public State Current { get; private set; } = State.Title;
     public float RunTime { get; private set; }
+    public int Tries { get; private set; } // runs started since the game opened; not part of the score
     public int Strikes => strikes.Count;
     public string LoseReason { get; private set; }
     public int LastScore { get; private set; }
@@ -75,6 +76,7 @@ public class GameManager : MonoBehaviour
     public void StartGame()
     {
         BuildWorld();
+        Tries++;
         strikes.Reset();
         RunTime = 0f;
         LastStrikeTime = -10f;

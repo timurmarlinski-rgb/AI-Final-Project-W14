@@ -20,6 +20,8 @@ Exported to `Vibe_coding_log.pdf` for submission.
 | 1 | Act | Claude Code · Claude Opus 5.5 | Whole game from one big prompt (**comparison**, branch `big-prompt-build`) | 4776663 | EditMode 7/7; red with `FatherPatrolSpeed = 0` | Kept (comparison branch) |
 | 2 | Act | Claude Code · Claude Opus 5.5 | Final submission packaging: build, video, PDFs (no game code) | 97b76a8 | tests not re-run (no code change); build launched | Kept |
 | 3 | Act | Claude Code · Claude Opus 5.5 | 3-strike video, image log details, folder name (no game code) | a533b7f | build played: 3 strikes → caught → R | Kept |
+| 4 | Act | Claude Code · Claude Opus 5.5 | **Correction**: build was `Game.exe`; product name → Mind the Corners | 9a99f47 | rebuilt: `Mind the Corners.exe`, window title "Mind the Corners" | Corrected (fixes prompt 1 output) |
+| 5 | Act | Claude Code · Claude Opus 5.5 | Try counter in the HUD and on the end screens | see entry 5 | EditMode 7/7; build: "Try 3" in HUD and on the lose screen | Kept |
 
 ---
 
@@ -201,3 +203,61 @@ If anywhere in this documents needed, my name is Timur Marlinski. 1. create also
 **11. What failed:** Game Bar's Win+Alt+R records the window that has focus. The first try recorded only 9 seconds; the second recorded the Claude app window instead of the game (deleted, not used). Clicking the game window first fixed it.
 
 **12. My correction or decision (and why, 1–2 lines):** Kept. The image log prompts are the ones drafted in the project chat; I confirmed which tool made which image.
+
+### Prompt 4 — correction: the build is called "Game" (fixes prompt 1)
+
+| Field | Value |
+|---|---|
+| 1. Prompt number | 4 |
+| 2. Mode | Act |
+| 3. Coding tool | Claude Code, desktop app, using the Unity editor (Player Settings, Build Profiles) |
+| 4. Model | Claude Opus 5.5 |
+| 6. Objective | Correct a mistake left by prompt 1: the Unity product name was still the template's "Game" |
+| 7. Files modified | `Game/ProjectSettings/ProjectSettings.asset` (productName), `README.md`, `Build/README.md` |
+| 8. Commit hash | 9a99f47 |
+| 9. Build / test result | New build succeeded (1 min 26 s). The exe is `Mind the Corners.exe` and the window title is "Mind the Corners". The build was made after prompt 5, so it holds both changes. |
+
+**Who wrote this prompt:** Timur asked Claude Code to add the missing prompts itself ("make this part yourself as needed"). Claude Code wrote prompts 4 and 5 below and then carried them out. They are logged here as written, before the work.
+
+**5. Complete original prompt (copied, unchanged):**
+```
+Goal: correct the build name. The packaged game is Game.exe and its window title says "Game" because the Unity product name was left at the template value.
+Context: Game/ProjectSettings/ProjectSettings.asset (Player Settings > Product Name), README.md, Build/README.md.
+Constraints: change only the product name to "Mind the Corners"; no code or gameplay change.
+Done: a new Windows build is called "Mind the Corners.exe", the window title says Mind the Corners, and no README still says Game.exe.
+Not now: icons, company name, version number.
+```
+
+**10. What worked:** the rename and the rebuild; READMEs updated.
+
+**11. What failed:** saving the project also dropped the Input System actions from `preloadedAssets`. That was an unrelated side effect, so I put the line back before committing.
+
+**12. My correction or decision (and why, 1–2 lines):** Corrected. This is the correction row: prompt 1's output was kept, but its exe name was wrong for a submitted game.
+
+### Prompt 5 — try counter
+
+| Field | Value |
+|---|---|
+| 1. Prompt number | 5 |
+| 2. Mode | Act |
+| 3. Coding tool | Claude Code, desktop app |
+| 4. Model | Claude Opus 5.5 |
+| 6. Objective | Show the player how many tries they have made, so a retry after a loss feels like progress |
+| 7. Files modified | `Game/Assets/Scripts/GameManager.cs` (`Tries`, +1 in `StartGame`), `Game/Assets/Scripts/GameUI.cs` (HUD line, win and lose panels) |
+| 8. Commit hash | see the summary table (`prompt 5: …` commit) |
+| 9. Build / test result | EditMode tests in the Unity Test Runner: 7 passed, 0 failed. In the build: Enter, then R twice → HUD "Try 3"; three bumps → "The father caught you! That was try 3." (screenshot `10_try_counter_build.jpg`). No new unit test: the change is a counter and two labels, checked by hand in the build. |
+
+**5. Complete original prompt (copied, unchanged):**
+```
+Goal: count the tries. Every time a run starts (Enter on the title, R, or "play again"), add 1 to a try counter that lasts until the game is closed.
+Context: GameManager.cs (StartGame), GameUI.cs (DrawHud, the win and lose panels).
+Constraints: show "Try N" under the timer in the HUD, add "Try N" to the win panel and "That was try N." to the lose panel; the counter does not change the score and is not saved.
+Done: start the game, press R twice -> HUD says Try 3; lose -> the panel says That was try 3; the EditMode tests still pass.
+Not now: saving the counter, a statistics screen.
+```
+
+**10. What worked:** everything in "Done" on the first try.
+
+**11. What failed:** nothing.
+
+**12. My correction or decision (and why, 1–2 lines):** Kept. Small and visible, and the retry loop is what the assignment's video has to show.

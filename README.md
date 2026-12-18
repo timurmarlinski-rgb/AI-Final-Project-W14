@@ -20,7 +20,7 @@ You carry the box from the attic down through a cut-away house to the front door
 | Unity 6000.3.28f1 (Unity 6.3 LTS), Universal 2D template | Game engine |
 | Git + GitHub | Version control |
 | Claude Code (desktop app), model Claude Opus 5.5, Act mode | Coding agent (see `Logs/Vibe_Coding_Log/`) |
-| ChatGPT (OpenAI image generation); Gemini for one rejected try | The three AI sprite sheets (see `Logs/Image_Prompt_Log/Image_Log.md`) |
+| ChatGPT (OpenAI image generation) for the art in the game; Gemini and a Claude Code script for rejected tries | The three AI sprite sheets (see `Logs/Image_Prompt_Log/Image_Log.md`) |
 
 ## How to install / open the project
 1. Install **Unity Hub** and **Unity 6000.3.28f1** (tested only with this version).

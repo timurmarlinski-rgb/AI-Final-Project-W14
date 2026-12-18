@@ -55,11 +55,11 @@ public class GameUI : MonoBehaviour
             Panel(W, "PAUSED", "Esc - resume     R - restart     M - menu");
         else if (gm.Current == GameManager.State.Won)
             Panel(W, "DELIVERED!",
-                $"Time {gm.RunTime:0.0}s    Strikes {gm.Strikes}/{Tuning.MaxStrikes}\n" +
+                $"Time {gm.RunTime:0.0}s    Strikes {gm.Strikes}/{Tuning.MaxStrikes}    Try {gm.Tries}\n" +
                 $"Score {gm.LastScore}{(gm.NewBest ? "  NEW BEST!" : "")}    Best {gm.BestScore}\n" +
                 $"{Stars(gm.Strikes)}\n\nR - play again     M - menu");
         else if (gm.Current == GameManager.State.Lost)
-            Panel(W, "OOPS!", gm.LoseReason + "\n\nR - try again     M - menu");
+            Panel(W, "OOPS!", gm.LoseReason + $"\nThat was try {gm.Tries}.\n\nR - try again     M - menu");
     }
 
     static string Stars(int strikes) => new string('*', Mathf.Max(0, 3 - strikes)) + new string('-', Mathf.Min(3, strikes));
@@ -92,7 +92,8 @@ public class GameUI : MonoBehaviour
             Label(new Rect(140, 70, 500, 34), "<color=#ff6655>DAD IS COMING - RUN!</color>", new GUIStyle(small) { alignment = TextAnchor.MiddleLeft, fontStyle = FontStyle.Bold });
         var right = new GUIStyle(mid) { alignment = TextAnchor.MiddleRight };
         Label(new Rect(W - 320, 30, 300, 40), $"{gm.RunTime:0.0}s", right);
-        if (gm.Player.IsCrouching) Label(new Rect(W - 320, 70, 300, 30), "box lowered", new GUIStyle(small) { alignment = TextAnchor.MiddleRight });
+        Label(new Rect(W - 320, 70, 300, 30), $"Try {gm.Tries}", new GUIStyle(small) { alignment = TextAnchor.MiddleRight });
+        if (gm.Player.IsCrouching) Label(new Rect(W - 320, 100, 300, 30), "box lowered", new GUIStyle(small) { alignment = TextAnchor.MiddleRight });
         if (gm.RunTime < 6f && gm.Current == GameManager.State.Playing)
             Label(new Rect(0, RefH - 60, W, 40), "Get the box to the van: go right and down through the house!", small);
     }

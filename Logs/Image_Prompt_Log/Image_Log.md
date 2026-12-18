@@ -23,12 +23,12 @@ Exported to `Image_log.pdf` for submission.
 | Asset # | Asset name | Iterations | Final file in game | Status |
 |---|---|---|---|---|
 | A1 | Character sheet: player (removals man with box), father with bat, mother with "Mind the lamp!" bubble | 2 (v1 Gemini rejected, v2 ChatGPT kept) | `player.png`, `father.png`, `mother.png`, `bubble_lamp.png` | used |
-| A2 | Furniture / platform tileset (floors, stairs, beams, lamps, vase, wallpaper, doors, cellar hatch, furniture) | 1 | 24 sprites (`floor_a`, `wallpaper`, `lamp_hanging`, `cellar_hatch`, …) | used |
-| A3 | Strike counter UI: the father's hand, 0–3 fingers | 1 | `hand_0` … `hand_3` | used |
+| A2 | Furniture / platform tileset (floors, stairs, beams, lamps, vase, wallpaper, doors, cellar hatch, furniture) | 2 (v1 ChatGPT kept, v2 Claude Code rejected) | 24 sprites (`floor_a`, `wallpaper`, `lamp_hanging`, `cellar_hatch`, …) | used |
+| A3 | Strike counter UI: the father's hand, 0–3 fingers | 2 (v1 ChatGPT kept, v2 Claude Code rejected) | `hand_0` … `hand_3` | used |
 
 The three kept sheets give **32 in-game sprites**. The coding agent (Claude Code) cut them into separate PNGs and removed the backgrounds with a script; no image in the game was drawn or found by hand. Background colours and level layout are not images (the house is built from the tiles in code).
 
-**Honest gap:** the assignment asks for at least 3 assets with 2 or more iterations each. Only A1 has two iterations; A2 and A3 were kept on the first try.
+**Iterations:** A1, A2 and A3 each have two. The second tries of A2 and A3 (rows 5 and 6) were made on 2026-12-18, after the ChatGPT sheets were already in the game, and were made with a different tool: Claude Code drew them with a Python script (Pillow), because no image tool was open in that session. They are kept only as rejected comparisons.
 
 ## Prompt source
 The three prompts were drafted with Claude (claude.ai project chat, 2026-12-17) from the GDD, then pasted into the image tools. The same character prompt was sent to Gemini and to ChatGPT.
@@ -94,3 +94,28 @@ Copy this row template for each new image:
 5. If accepted, note where it is used (e.g. `Game/Assets/Art/player.png`). Copy (don't move) it into the Unity project.
 6. Save the chat/screenshot of the image tool into `Logs/AI_Chat_Log/` (needed for `AI_chat_log.pdf`).
 7. Commit: `git add Assets_generated Logs && git commit -m "image: <asset> v<n> (<accepted|rejected>)"`.
+
+### 5 · A2 furniture / platform tileset · Claude Code (Claude Opus 5.5), drawn by a Python/Pillow script · iteration 2 · **Rejected**
+- **Result file:** `Assets_generated/Rejected/furniture_sheet_v2_claude.png` (script: `Logs/Image_Prompt_Log/claude_drawn_iterations.py`)
+- **Decision and why:** rejected. It is a strict 32×32 grid and keys out cleanly, but the shapes are flat boxes with almost no shading or detail, so it looks much plainer than the ChatGPT characters. The v1 ChatGPT sheet stays in the game.
+- **Used in:** none.
+- **Prompt (copied in full):**
+```
+Make a second iteration of the furniture / platform tileset to compare with the ChatGPT sheet. Use the same tileset prompt (below), but draw it yourself in code with Python and Pillow: 32×32 tiles on a flat magenta background, 1-px dark outline, the same palette, scaled up 6× with nearest-neighbour. Save it in Assets_generated/Rejected unless it is better than v1.
+
+Pixel-art tileset sheet for a 2D side-scrolling comedy platformer set inside a cosy family townhouse, side view. 32×32-pixel tiles arranged in a neat grid on a transparent (or flat magenta) background, crisp pixels, no blur or anti-aliasing, clean 1-px dark outlines, simple 2–3 tone shading, light from the top-left. Flat cosy palette: warm wood browns, cream, muted greens and terracotta.
+Include: wooden floorboard tiles (left edge, middle, right edge), a broken staircase step, a bookshelf top usable as a ledge, a wardrobe top, a bed with a striped duvet as a platform, a low ceiling beam, a hanging ceiling lamp, a fragile vase on a small shelf, a wall segment with floral wallpaper, a doorframe, and an open cellar hatch (dark hole with a wooden lid).
+Every tile shares the same scale and style and must tile seamlessly where it repeats. Readable, game-ready, no text, no characters.
+```
+
+### 6 · A3 strike counter hand · Claude Code (Claude Opus 5.5), drawn by a Python/Pillow script · iteration 2 · **Rejected**
+- **Result file:** `Assets_generated/Rejected/fingers_sheet_v2_claude.png` (same script)
+- **Decision and why:** rejected. The four frames read clearly (fist, 1, 2, 3 fingers, anger marks and bat), but the hand is made of blocks with no sleeve cuff, knuckles or angry shake, so it has less character than the ChatGPT hand. The v1 ChatGPT sheet stays in the game.
+- **Used in:** none.
+- **Prompt (copied in full):**
+```
+Make a second iteration of the strike counter hand to compare with the ChatGPT sheet. Use the same hand prompt (below), but draw it yourself in code with Python and Pillow: four 48×48 frames on a transparent background, 1-px dark outline, scaled up 6× with nearest-neighbour. Save it in Assets_generated/Rejected unless it is better than v1.
+
+Pixel-art UI element for a 2D comedy platformer: a set of 4 frames of a stocky middle-aged man's hand with a beige cardigan sleeve, shown from the front, counting strikes. Frame 1: closed fist (0 strikes). Frame 2: one finger raised. Frame 3: two fingers raised. Frame 4: three fingers raised, the hand shaking with anger, with small red cartoon anger marks and a tiny wooden baseball bat behind it.
+Each frame is 48×48 pixels, laid out side by side on a transparent background, with crisp pixels, no anti-aliasing, a thick 1-px dark outline and flat cosy colours (skin tone, beige, brown). The frames get more comic and angrier from left to right, in a slapstick tone that stays family-friendly. Readable at small size in a screen corner. No text.
+```
