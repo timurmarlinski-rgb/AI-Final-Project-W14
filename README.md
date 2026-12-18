@@ -1,8 +1,10 @@
 # Mind the Corners — AI Final Project W14
 
+Timur Marlinski · individual project
+
 A 2D side-scrolling platformer about a removals man who must carry a box of plates out of a family's townhouse **without letting it bump into anything**, while the father watches with a baseball bat. Built with an AI coding agent, with every image and coding prompt logged.
 
-> **Status (2026-12-17): playable slice, one level, start to finish.** Built on branch `big-prompt-build` from one large prompt (see "AI coding agent" below). Win, both lose states, restart, title and pause screens were played in the Unity Editor. **2026-12-18:** packaged Windows build made and launched; 2:30 gameplay video recorded from that build (two cellar deaths and retries).
+> **Status (2026-12-17): playable slice, one level, start to finish.** Built on branch `big-prompt-build` from one large prompt (see "AI coding agent" below). Win, both lose states, restart, title and pause screens were played in the Unity Editor. **2026-12-18:** packaged Windows build made and launched; 2:30 gameplay video recorded from that build (two cellar deaths and retries), plus a 53 s video of 3 strikes, the father catching the player, and a retry.
 
 ## Game concept
 You carry the box from the attic down through a cut-away house to the front door, where the van waits. The box sits above your head and counts as part of you: hit a beam, a lamp or a vase with it, or land too hard, and you get a **strike**. The father counts strikes on his fingers (the hand in the top-left corner); on the third he bursts in through the nearest door and chases you. The mother calls out hints at tricky spots. Full design: [`Documentation/GDD.md`](Documentation/GDD.md).
@@ -18,7 +20,7 @@ You carry the box from the attic down through a cut-away house to the front door
 | Unity 6000.3.28f1 (Unity 6.3 LTS), Universal 2D template | Game engine |
 | Git + GitHub | Version control |
 | Claude Code (desktop app), model Claude Opus 5.5, Act mode | Coding agent (see `Logs/Vibe_Coding_Log/`) |
-| _TODO: image tool + model_ | The three AI sprite sheets (see `Logs/Image_Prompt_Log/`) |
+| ChatGPT (OpenAI image generation); Gemini for one rejected try | The three AI sprite sheets (see `Logs/Image_Prompt_Log/Image_Log.md`) |
 
 ## How to install / open the project
 1. Install **Unity Hub** and **Unity 6000.3.28f1** (tested only with this version).

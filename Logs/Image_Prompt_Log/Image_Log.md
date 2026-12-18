@@ -1,6 +1,6 @@
 # Image Prompt Log — AI Final Project W14
 
-Student: Tim · Game: Mind the Corners (2D platformer)
+Student: Timur Marlinski · Game: Mind the Corners (2D platformer)
 Exported to `Image_log.pdf` for submission.
 
 ## Rules (from the assignment)
@@ -13,30 +13,71 @@ Exported to `Image_log.pdf` for submission.
 - Minimum: **5 different images used in the game**, **3 assets with ≥ 2 iterations each**, one visual style.
 
 ## Visual style (fill once, reuse in every prompt)
-_Draft from the GDD; confirm or change before the first prompt, then keep it fixed._
 - Style keywords: pixel art, 2D side view, cosy domestic interior, slapstick comedy, readable silhouettes
 - Palette: warm wood browns, cream and mustard wallpaper, teal accents, soft shadows, flat colours
 - Background rule: characters and props as PNG with transparent background; the house background as a full image
 - Always avoid: text, logos, blood, realistic violence (12+ rule)
 
-## Asset overview (planned)
+## Asset overview
 
 | Asset # | Asset name | Iterations | Final file in game | Status |
 |---|---|---|---|---|
-| A1 | Player — removals man carrying a box | 0 | — | not started |
-| A2 | Father NPC with baseball bat | 0 | — | not started |
-| A3 | Platform / furniture tiles (floor, shelf, wardrobe top) | 0 | — | not started |
-| A4 | House cut-away background | 0 | — | not started |
-| A5 | UI strike icon (father's hand, 1–3 fingers) | 0 | — | not started |
-| A6 | Mother NPC (optional) | 0 | — | not started |
+| A1 | Character sheet: player (removals man with box), father with bat, mother with "Mind the lamp!" bubble | 2 (v1 Gemini rejected, v2 ChatGPT kept) | `player.png`, `father.png`, `mother.png`, `bubble_lamp.png` | used |
+| A2 | Furniture / platform tileset (floors, stairs, beams, lamps, vase, wallpaper, doors, cellar hatch, furniture) | 1 | 24 sprites (`floor_a`, `wallpaper`, `lamp_hanging`, `cellar_hatch`, …) | used |
+| A3 | Strike counter UI: the father's hand, 0–3 fingers | 1 | `hand_0` … `hand_3` | used |
+
+The three kept sheets give **32 in-game sprites**. The coding agent (Claude Code) cut them into separate PNGs and removed the backgrounds with a script; no image in the game was drawn or found by hand. Background colours and level layout are not images (the house is built from the tiles in code).
+
+**Honest gap:** the assignment asks for at least 3 assets with 2 or more iterations each. Only A1 has two iterations; A2 and A3 were kept on the first try.
+
+## Prompt source
+The three prompts were drafted with Claude (claude.ai project chat, 2026-12-17) from the GDD, then pasted into the image tools. The same character prompt was sent to Gemini and to ChatGPT.
 
 ## Log (one row per prompt, in order)
 
-| # | Asset # · name | Tool · model | Prompt (copied in full) | Iter. | Result file | Decision | Reason (1–2 lines) | Used in |
-|---|---|---|---|---|---|---|---|---|
-| 1 | A1+A2+A6 · characters sheet (player with box, father with bat, mother + bubble) | _TODO Tim: tool · model_ | _TODO Tim: paste the exact prompt_ | _TODO_ | Assets_generated/NPC/characters_sheet.png | Kept | _TODO Tim_ | player.png, father.png, mother.png, bubble_lamp.png (cut by the coding agent) |
-| 2 | A5 · counting-hand UI sheet (fist, 1, 2, 3 fingers) | _TODO_ | _TODO_ | _TODO_ | Assets_generated/UI/fingers_sheet.png | Kept | _TODO_ | hand_0..hand_3.png |
-| 3 | A3+A4 · furniture / environment sheet | _TODO_ | _TODO_ | _TODO_ | Assets_generated/Environment/furniture_sheet.png | Kept | _TODO_ | 24 sprites: floor_a/b/c, wallpaper, beams, lamps, vase, doors, cellar hatch, furniture |
+### 1 · A1 character sheet · Gemini (Google; model name not shown in the app) · iteration 1 · **Rejected**
+- **Result file:** `Assets_generated/Rejected/characters_sheet_v1_gemini.jpg`
+- **Decision and why:** rejected. The figures are smooth illustrations, not crisp pixel art: soft shading, no hard dark outline, so they would not match the pixel-art tiles and UI.
+- **Used in:** none.
+- **Prompt (copied in full):**
+```
+Pixel-art character sheet for a 2D side-scrolling comedy platformer called "Mind the Corners". Side view (profile, facing right), full body, 3 characters standing in a row on a plain flat light-grey background with even spacing. 64×64-pixel sprite style scaled up crisply (no blur, no anti-aliasing), limited palette of flat cosy colours, a clean 1-px dark outline, simple 2–3 tone shading, readable silhouettes. Tone: light slapstick cartoon, family-friendly (12+), no blood or realistic violence.
+
+1. THE REMOVALS MAN (player, left): a big, strong, slightly clumsy and polite mover in his 30s. Blue work overalls over a white T-shirt, red cap, brown work boots, work gloves. Broad shoulders, round friendly face, small moustache, a slightly nervous, focused expression. He holds a brown cardboard box labelled "PLATES – FRAGILE" above his head with both arms, the box sticking out a little in front of him. Pose: careful mid-step, knees slightly bent.
+
+2. THE FATHER (the judge, centre): a stocky, middle-aged homeowner in his 50s, balding with a grey side fringe and a thick bushy moustache. Beige cardigan over a checked shirt, brown trousers, slippers. Holds a wooden baseball bat resting on his shoulder in one hand; the other hand is raised, counting on his fingers (two fingers up). Expression: suspicious and grumpy, eyebrows lowered, comically stern, not scary.
+
+3. THE MOTHER (the guide, right): a warm, energetic woman in her late 40s, curly auburn hair in a loose bun, round glasses. Floral apron over a green sweater and long skirt, comfortable shoes. One hand cupped beside her mouth as if calling out a warning, the other pointing forward. A small white pixel speech bubble above her reading "Mind the lamp!". Expression: helpful, worried-but-kind.
+
+All three in the same scale and art style, consistent lighting from the top-left, characters clearly distinguishable by colour (blue / beige-brown / green). No text other than the box label and the speech bubble. No background scenery.
+```
+
+### 2 · A1 character sheet · ChatGPT (OpenAI; model name not shown in the app) · iteration 2 · **Kept**
+- **Result file:** `Assets_generated/NPC/characters_sheet.png`
+- **Decision and why:** kept. Crisp pixel art with a dark outline and flat colours that match the other two sheets; the three characters are easy to tell apart and the box label and speech bubble are readable. The grey background was removed when the sheet was cut.
+- **Used in:** `player.png`, `father.png`, `mother.png`, `bubble_lamp.png` (in `Game/Assets/Resources/Art/`).
+- **Prompt (copied in full):** the same prompt as row 1, unchanged, sent to ChatGPT instead of Gemini.
+
+### 3 · A2 furniture / platform tileset · ChatGPT (OpenAI; model name not shown in the app) · iteration 1 · **Kept**
+- **Result file:** `Assets_generated/Environment/furniture_sheet.png`
+- **Decision and why:** kept. Same pixel-art style and palette as the characters; it has every platform object the level needs (floors, stairs, bed, bookcase, wardrobe, beams, lamps, vase, cellar hatch). It is not a strict 32×32 grid and adds extra furniture (plant, chairs, window, pictures), which was useful as decoration. The flat magenta background keys out cleanly.
+- **Used in:** 24 sprites, e.g. `floor_a/b/c`, `wallpaper`, `lamp_hanging`, `vase_shelf`, `door`, `cellar_hatch`.
+- **Prompt (copied in full):**
+```
+Pixel-art tileset sheet for a 2D side-scrolling comedy platformer set inside a cosy family townhouse, side view. 32×32-pixel tiles arranged in a neat grid on a transparent (or flat magenta) background, crisp pixels, no blur or anti-aliasing, clean 1-px dark outlines, simple 2–3 tone shading, light from the top-left. Flat cosy palette: warm wood browns, cream, muted greens and terracotta.
+Include: wooden floorboard tiles (left edge, middle, right edge), a broken staircase step, a bookshelf top usable as a ledge, a wardrobe top, a bed with a striped duvet as a platform, a low ceiling beam, a hanging ceiling lamp, a fragile vase on a small shelf, a wall segment with floral wallpaper, a doorframe, and an open cellar hatch (dark hole with a wooden lid).
+Every tile shares the same scale and style and must tile seamlessly where it repeats. Readable, game-ready, no text, no characters.
+```
+
+### 4 · A3 strike counter hand · ChatGPT (OpenAI; model name not shown in the app) · iteration 1 · **Kept**
+- **Result file:** `Assets_generated/UI/fingers_sheet.png`
+- **Decision and why:** kept. Four readable frames (fist, 1, 2, 3 fingers with anger mark, shake lines and bat) in the same style; readable at small size in the corner. The background came out black instead of transparent; it was removed when the sheet was cut.
+- **Used in:** `hand_0.png` … `hand_3.png` (top-left strike counter).
+- **Prompt (copied in full):**
+```
+Pixel-art UI element for a 2D comedy platformer: a set of 4 frames of a stocky middle-aged man's hand with a beige cardigan sleeve, shown from the front, counting strikes. Frame 1: closed fist (0 strikes). Frame 2: one finger raised. Frame 3: two fingers raised. Frame 4: three fingers raised, the hand shaking with anger, with small red cartoon anger marks and a tiny wooden baseball bat behind it.
+Each frame is 48×48 pixels, laid out side by side on a transparent background, with crisp pixels, no anti-aliasing, a thick 1-px dark outline and flat cosy colours (skin tone, beige, brown). The frames get more comic and angrier from left to right, in a slapstick tone that stays family-friendly. Readable at small size in a screen corner. No text.
+```
 
 <!--
 Copy this row template for each new image:

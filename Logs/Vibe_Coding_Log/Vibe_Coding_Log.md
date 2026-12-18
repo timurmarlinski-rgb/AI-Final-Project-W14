@@ -1,6 +1,6 @@
 # Vibe Coding Prompt Log — AI Final Project W14
 
-Student: Tim · Game: Mind the Corners (2D platformer)
+Student: Timur Marlinski · Game: Mind the Corners (2D platformer)
 Exported to `Vibe_coding_log.pdf` for submission.
 
 ## Rules (from the assignment)
@@ -17,8 +17,9 @@ Exported to `Vibe_coding_log.pdf` for submission.
 
 | # | Mode | Tool · model | Short title | Commit | Test result | Kept / corrected / rejected |
 |---|---|---|---|---|---|---|
-| 1 | Act | Claude Code · Claude Opus 5.5 | Whole game from one big prompt (**comparison**, branch `big-prompt-build`) | 4776663 | EditMode 7/7; red with `FatherPatrolSpeed = 0` | _TODO Tim_ |
-| 2 | Act | Claude Code · Claude Opus 5.5 | Final submission packaging: build, video, PDFs (no game code) | 97b76a8 | tests not re-run (no code change); build launched | _TODO Tim_ |
+| 1 | Act | Claude Code · Claude Opus 5.5 | Whole game from one big prompt (**comparison**, branch `big-prompt-build`) | 4776663 | EditMode 7/7; red with `FatherPatrolSpeed = 0` | Kept (comparison branch) |
+| 2 | Act | Claude Code · Claude Opus 5.5 | Final submission packaging: build, video, PDFs (no game code) | 97b76a8 | tests not re-run (no code change); build launched | Kept |
+| 3 | Act | Claude Code · Claude Opus 5.5 | 3-strike video, image log details, folder name (no game code) | see prompt 3 | build played: 3 strikes → caught → R | Kept |
 
 ---
 
@@ -100,7 +101,7 @@ Start working immediately.
 - Gaps showed sky under the hall floor and the living room. Filled.
 - Two keys at once (move + crouch) could not be sent by the agent's input tool, so it added Shift as a third crouch key.
 
-**12. My correction or decision (and why, 1–2 lines):** _TODO Tim: keep or reject; merge to `main` or keep as comparison only._
+**12. My correction or decision (and why, 1–2 lines):** Kept. It runs start to finish and the patrol test goes red when one number is broken, so I submit this build. It stays on its own branch `big-prompt-build` as the comparison row; I did not rebuild the game prompt by prompt, so `main` has no game prompts (see the gap note under prompt 2).
 
 ### Prompt 2 — final submission packaging (no game code)
 
@@ -175,4 +176,28 @@ make a video 2.5 min max. continue with the tasks
 - The agent's first launch passed `-screen-width 1600 -screen-height 900`; Unity remembers that size, so on this PC the game now opens in a 1600×900 window (a fresh PC gets full screen).
 - The vibe coding log still has only this prompt and the comparison prompt; the assignment asks for at least 5 prompt-by-prompt game prompts with their own commits on `main`. Not faked.
 
-**12. My correction or decision (and why, 1–2 lines):** _TODO Tim_
+**12. My correction or decision (and why, 1–2 lines):** Kept the build and the video. Because the agent could not show the father's chase in the first video, I asked for a second video with 3 strikes (prompt 3).
+
+### Prompt 3 — second video, image log details, final folder (no game code)
+
+| Field | Value |
+|---|---|
+| 1. Prompt number | 3 (not a game-code prompt) |
+| 2. Mode | Act |
+| 3. Coding tool | Claude Code, desktop app, driving the built game and Windows Game Bar |
+| 4. Model | Claude Opus 5.5 |
+| 6. Objective | Record a video with 3 strikes; log the rejected Gemini image and the ChatGPT images; name the folder `Marlinski_Timur_W14`; fill the open log decisions |
+| 7. Files modified | `Logs/Image_Prompt_Log/Image_Log.md`, `Logs/Vibe_Coding_Log/Vibe_Coding_Log.md`, `README.md`, `Assets_generated/Rejected/characters_sheet_v1_gemini.jpg` (new) |
+| 8. Commit hash | commit `prompt 3: …` on branch `big-prompt-build` (hash in `git log`) |
+| 9. Build / test result | Played in the build: walking into the attic beam with the box raised gave strikes 1, 2 and 3, the hand counted 0→3, "DAD IS COMING – RUN!", the father caught the player ("The father caught you!"), R reset strikes to 0. EditMode tests not re-run (no code changed). |
+
+**5. Complete original prompt (copied, unchanged; an image was attached: the rejected Gemini character sheet):**
+```
+If anywhere in this documents needed, my name is Timur Marlinski. 1. create also a video where the main character in game gets 3 strikes. 2. Image that i attached is rejected image made with Gemini, other 3 images are made with ChatGPT and are in the game. 3. folder name Marlinski_Timur_W14. 4. Do not know teachers GitHub username, skip. 5. Make it yourself.             With all this info complete fully ready to submit folder
+```
+
+**10. What worked:** the 3-strike lose state and restart work in the build and are now on video.
+
+**11. What failed:** Game Bar's Win+Alt+R records the window that has focus. The first try recorded only 9 seconds; the second recorded the Claude app window instead of the game (deleted, not used). Clicking the game window first fixed it.
+
+**12. My correction or decision (and why, 1–2 lines):** Kept. The image log prompts are the ones drafted in the project chat; I confirmed which tool made which image.
